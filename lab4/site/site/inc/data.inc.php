@@ -1,8 +1,15 @@
 <?php
-$menu = [["href" => "index.php", "link" => "Домой"], ["href" => "index.php?id=about", "link" => "О нас"],
-     ["href" => "index.php?id=contact", "link" => "Контакты"], ["href" => "index.php?id=table", "link" => "Таблица умножения"],
-     ["href" => "index.php?id=calc", "link" => "Калькулятор"]];
+declare(strict_types=1);
 
-$table_width = 10;
-$table_height = 10;
-$table_color = "blue";
+$cols = (int) ($_GET['cols'] ?? 5);
+$rows = (int) ($_GET['rows'] ?? 7);
+$color = strip_tags(trim($_GET['color'] ?? 'lightgreen'));
+
+$leftMenu = [
+    ['link' => 'Домой', 'href' => 'index.php'],
+    ['link' => 'О нас', 'href' => 'index.php?id=about'],
+    ['link' => 'Контакты', 'href' => 'index.php?id=contact'],
+    ['link' => 'Таблица умножения', 'href' => 'index.php?id=table'],
+    ['link' => 'Калькулятор', 'href' => 'index.php?id=calc'],
+];
+
