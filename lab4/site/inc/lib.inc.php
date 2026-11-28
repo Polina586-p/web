@@ -1,46 +1,49 @@
-<?php
-declare(strict_types=1);
+<?php 
 
-function getTable($rows = 5, $cols = 5, $color = 'lightblue') {
-    drawTable($rows, $cols, $color);
-}
-
-function drawTable(int $cols = 5, int $rows = 5, string $color = 'yellow'): int
-{
-    static $count = 0;
-    $count++;
-    
-    $html = "<h3>Таблица {$rows}×{$cols} (цвет: $color)</h3>";
-    $html .= '<table>';
-    for ($i = 1; $i <= $rows; $i++) {
-        $html .= '<tr>';
-        for ($j = 1; $j <= $cols; $j++) {
-            if ($i === 1 || $j === 1) {
-                $html .= "<th style='background-color: $color;'>" . ($i * $j) . "</th>";
-            } else {
-                $html .= "<td>" . ($i * $j) . "</td>";
+    /**
+	 * Генерирует таблицу умножения определённого размера и цвета
+	 * 
+	 * @param int $cols Количество столбцов в генерируемой таблице (по умолчанию 10)
+	 * @param int $rows Количество строк в генерируемой таблице (по умолчанию 10)
+	 * @param string $color Цвет главных ячеек (по умолчанию "yellow")
+	 * 
+	 * @return int $count Количество вызовов функции;
+	 */
+    function getTable(int $cols = 10, int $rows = 10, string $color = "yellow"): int {
+    	static $count = 0;
+        echo "<table><tbody>";
+        for ($i = 0; $i < $rows; $i++) {
+        	echo "<tr>";
+            for ($j = 0; $j < $cols; $j++) {
+            	if ($i == 0 || $j == 0) {
+                	echo "<th style='background-color: ".$color."'>" . ($i + 1) * ($j + 1) . "</th>";
+                } else {
+            		echo "<td>" . ($i + 1) * ($j + 1) . "</td>";
+            	}
             }
-        }
-        $html .= '</tr>';
+            echo "</tr>";
+        } 
+	    echo "</tbody></table>";
+        $count = $count + 1;
+        return $count;
     }
-    
-    $html .= '</table>';
-    echo $html;
-    
-    return $count;
-}
 
-function getMenu($menu, $vertical = true) {
-    if (!$vertical) {
-        $style = "display: inline-block; margin-right: 10px;";
-    } else {
-        $style = "";
+    /**
+     * Вызывает меню
+     * @param array $menu массив, содержащий структуру меню
+     * @param bool $vertical указывает, будет ли отсортировано меню по вертикали или нет (по умолчанию true)
+     * 
+     * @return void
+     */
+	function getMenu(array $menu, bool $vertical = true): void {
+    	echo "<ul";
+        if ($vertical == false) {
+        	echo " class='horizontal'";
+        };
+        echo ">";
+        foreach ($menu as $item) {
+        	echo "<li><a href = '" . $item["href"] . "'>" . $item["link"] . "</a></li>";
+        }
+        echo "</ul>";
     }
     
-    echo "<ul>";
-    foreach ($menu as $item) {
-        echo "<li style='$style'><a href='{$item['href']}'>{$item['link']}</a></li>";
-    }
-    echo "</ul>";
-}
-?>
