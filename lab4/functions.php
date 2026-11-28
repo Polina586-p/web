@@ -1,19 +1,27 @@
-<?php declare(strict_types=1); ?>
-<h1>Загруженные модули</h1>
-<br>
-<pre>
 <?php
-$extension = get_loaded_extensions();
-$func_count = 0;
+echo "<h1>Загруженные модули</h1>\n";
 
-foreach($extension as $key => $value) {
-    echo "<h2>" . $value . "</h2><br>";
-    print_r(get_extension_funcs($value));
-    if (get_extension_funcs($value)) {
-        $func_count += (int)count(get_extension_funcs($value));
+$extensions = get_loaded_extensions();
+$total_functions = 0;
+
+foreach ($extensions as $extension) {
+    echo "<h2>$extension</h2>\n";
+    echo "<pre>\n";
+    
+    $functions = get_extension_funcs($extension);
+    
+    if ($functions && count($functions) > 0) {
+        echo " Array ( ";
+        foreach ($functions as $index => $function) {
+            echo " [$index] => $function";
+        }
+        echo " ) \n";
+        
+        $total_functions += count($functions);
     }
+    
+    echo "<pre>\n";
 }
 
-echo "Общее количество функций: " . $func_count . "<br>";
+echo "Общее количество функций: $total_functions\n";
 ?>
-</pre>
