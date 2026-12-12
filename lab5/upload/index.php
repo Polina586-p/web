@@ -2,54 +2,25 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <title>Галерея изображений</title>
+    <title>Галерея</title>
     <style>
-        body { font-family: Arial, sans-serif; margin: 20px; background: #f4f4f4; }
-        h2 { text-align: center; }
-        .gallery {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-            gap: 15px;
-            max-width: 1000px;
-            margin: 0 auto;
-        }
-        .gallery-item {
-            background: #fff;
-            padding: 10px;
-            border-radius: 8px;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-            text-align: center;
-        }
-        .gallery-item img {
-            max-width: 100%;
-            height: 180px;
-            object-fit: cover;
-            border-radius: 4px;
-        }
+        .gallery { display: flex; flex-wrap: wrap; gap: 15px; }
+        .gallery img { width: 200px; height: 200px; object-fit: cover; border: 1px solid #ccc; }
     </style>
 </head>
 <body>
 
-<h2>Галерея загруженных изображений</h2>
+<h1>Галерея</h1>
+
 <div class="gallery">
 <?php
-// Получаем список всех файлов в текущей директории
-$files = scandir(__DIR__);
-$allowedExt = ['jpg', 'jpeg', 'png', 'gif', 'webp'];
+// Получаем список всех файлов в текущей папке
+$files = scandir('.');
 
 foreach ($files as $file) {
-    // Пропускаем ссылки на текущую и родительскую директории
-    if ($file === '.' || $file === '..') {
-        continue;
-    }
-
-    // Проверяем расширение файла
-    $ext = strtolower(pathinfo($file, PATHINFO_EXTENSION));
-    if (in_array($ext, $allowedExt)) {
-        $safeFile = htmlspecialchars($file);
-        echo "<div class='gallery-item'>";
-        echo "<a href='$safeFile' target='_blank'><img src='$safeFile' alt='$safeFile'></a>";
-        echo "</div>";
+    // Выбираем только картинки по расширению
+    if (preg_match('/\.(jpg|jpeg|png|gif|webp)$/i', $file)) {
+        echo "<img src='$file' alt='$file'>";
     }
 }
 ?>
@@ -57,3 +28,4 @@ foreach ($files as $file) {
 
 </body>
 </html>
+

@@ -8,10 +8,15 @@ session_start();
 include('savepage.inc.php');
 ?>
 <!doctype html>
-<html>
+<html lang="ru">
 <head>
 	<meta charset="utf-8">
 	<title>Страница 3</title>
+	<style>
+		body {
+			background-color: #fff0f5;
+		}
+	</style>
 </head>
 <body>
 

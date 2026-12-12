@@ -1,9 +1,11 @@
 <?php
 declare(strict_types=1);
 
-const DB_HOST = 'localhost';
-const DB_USER = 'login_user';
-const DB_PASSWORD = 'your_password';
-const DB_NAME = 'login_db';
-const DB_CHARSET = 'utf8mb4';
-?>
+/**
+ * Настройки подключения к базе данных MySQL.
+ */
+define('DB_HOST', 'localhost');
+define('DB_USER', 'f1318122_login_db');
+define('DB_PASSWORD', 'ahraubxuaz');
+define('DB_NAME', 'f1318122_login_db');
+define('DB_CHARSET', 'utf8mb4');

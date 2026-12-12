@@ -1,0 +1,2 @@
+php_flag session.use_only_cookies off
+php_flag session.use_trans_sid on
